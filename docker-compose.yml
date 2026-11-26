@@ -1,0 +1,50 @@
+# Observatorio de Participación Femenina - despliegue completo
+#   mlflow         -> seguimiento de experimentos (puerto 5000)
+#   entrenamiento  -> entrena y registra modelos (se ejecuta a demanda)
+#   api            -> sirve las predicciones (puerto 8000)
+#   tablero        -> interfaz para el usuario (puerto 8501)
+
+services:
+  mlflow:
+    build:
+      context: .
+      dockerfile: docker/mlflow.Dockerfile
+    ports:
+      - "5000:5000"
+    volumes:
+      - mlflow_datos:/mlflow
+    restart: unless-stopped
+
+  entrenamiento:
+    build:
+      context: .
+      dockerfile: docker/entrenamiento.Dockerfile
+    volumes:
+      - ./data:/app/data
+      - ./artefactos:/app/artefactos
+    depends_on:
+      - mlflow
+    profiles: ["entrenamiento"]
+
+  api:
+    build:
+      context: .
+      dockerfile: docker/api.Dockerfile
+    ports:
+      - "8000:8000"
+    restart: unless-stopped
+
+  tablero:
+    build:
+      context: .
+      dockerfile: docker/tablero.Dockerfile
+    ports:
+      - "8501:8501"
+    environment:
+      - OBSERVATORIO_API_URL=http://api:8000/predict
+    depends_on:
+      - api
+    restart: unless-stopped
+
+volumes:
+  mlflow_datos:
