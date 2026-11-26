@@ -1,0 +1,4 @@
+[core]
+    remote = almacenamiento
+['remote "almacenamiento"']
+    url = s3://observatorio-final-cantini-2611/dvc
