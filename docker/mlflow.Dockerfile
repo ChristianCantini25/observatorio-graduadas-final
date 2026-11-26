@@ -8,4 +8,4 @@ EXPOSE 5000
 CMD ["mlflow", "server", "--host", "0.0.0.0", "--port", "5000", \
      "--backend-store-uri", "sqlite:////mlflow/mlflow.db", \
      "--artifacts-destination", "/mlflow/artefactos", \
-     "--allowed-hosts", "*"]
+     "--allowed-hosts", "*", "--cors-allowed-origins", "*"]
