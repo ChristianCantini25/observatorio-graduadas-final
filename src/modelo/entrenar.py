@@ -63,6 +63,18 @@ CANDIDATOS = {
 }
 
 
+# Tipos internos de cada modelo que MLflow debe aceptar al guardarlo
+TIPOS_CONFIABLES = {
+    "ridge": [],
+    "random_forest": ["sklearn.tree._tree.Tree"],
+    "hist_gradient_boosting": [
+        "sklearn.ensemble._hist_gradient_boosting.predictor.TreePredictor",
+        "functools.partial",
+        "sklearn.utils.validation.check_array",
+    ],
+}
+
+
 def construir_pipeline(nombre, params):
     """One-hot para el modelo lineal; ordinal para los modelos de árboles."""
     if nombre == "ridge":
@@ -169,7 +181,7 @@ def main():
                     registered_model_name="observatorio_participacion_femenina",
                     input_example=prueba[VARIABLES].head(3),
                     # El modelo lo entrenamos nosotros: confiamos en sus árboles
-                    skops_trusted_types=["sklearn.tree._tree.Tree"],
+                    skops_trusted_types=TIPOS_CONFIABLES[fila["modelo"]],
                 )
 
     pd.DataFrame(filas).to_csv(salida / "metricas.csv", index=False)
