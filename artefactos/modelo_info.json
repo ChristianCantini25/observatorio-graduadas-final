@@ -1,0 +1,18 @@
+{
+  "modelo": "hist_gradient_boosting",
+  "params": {
+    "max_iter": 400,
+    "learning_rate": 0.05,
+    "max_leaf_nodes": 31,
+    "random_state": 42
+  },
+  "variables": [
+    "area_conocimiento",
+    "nivel_formacion_normalizado",
+    "sector_normalizado",
+    "caracter_institucion",
+    "departamento_normalizado",
+    "anio"
+  ],
+  "seleccion": "menor MAE ponderado en validación 2023"
+}
